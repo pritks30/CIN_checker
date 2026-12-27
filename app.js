@@ -166,6 +166,10 @@
     else if (item.status === "check this") tbody.classList.add("row-check");
     else tbody.classList.add("row-wrong");
 
+    if (item.kind === "CIN") tbody.classList.add("kind-cin");
+    else if (item.kind === "LLPIN") tbody.classList.add("kind-llpin");
+    else tbody.classList.add("kind-other");
+
     var mainTr = el("tr", "row-main");
 
     // Line number
@@ -237,6 +241,12 @@
     var tdType = makeCell("Type", "col-type");
     tdType.textContent = item.companyType || "\u2014";
     mainTr.appendChild(tdType);
+
+    // Phone-only single-line note for LLPs (hidden on laptop table)
+    if (item.kind === "LLPIN") {
+      var tdLlpNote = el("td", "col-llp-note", "State, year and listing are not in the number.");
+      mainTr.appendChild(tdLlpNote);
+    }
 
     // Small Details button on the right of each row with industry code details
     var tdActions = makeCell("Details", "col-actions");

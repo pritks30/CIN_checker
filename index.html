@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CIN &amp; LLPIN Format Checker</title>
-  <meta name="description" content="Check Indian CIN and LLPIN formats locally in your browser. Nothing is uploaded or stored.">
+  <meta name="description"
+    content="Check Indian CIN and LLPIN formats locally in your browser. Nothing is uploaded or stored.">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="container header-inner">
@@ -26,16 +29,9 @@
         <span id="line-counter" class="line-counter" aria-live="polite">0 / 5,000 lines</span>
       </div>
 
-      <textarea
-        id="numbers-input"
-        class="numbers-input"
-        rows="7"
-        spellcheck="false"
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="characters"
-        placeholder="Example:&#10;L17110MH1973PLC019786&#10;U72900PN2022PTC123456&#10;AAA-1234"
-      ></textarea>
+      <textarea id="numbers-input" class="numbers-input" rows="7" spellcheck="false" autocomplete="off"
+        autocorrect="off" autocapitalize="characters"
+        placeholder="Example:&#10;L17110MH1973PLC019786&#10;U72900PN2022PTC123456&#10;AAA-1234"></textarea>
 
       <div class="input-actions">
         <button id="check-btn" type="button" class="btn btn-primary">Check numbers</button>
@@ -121,10 +117,15 @@
     <section class="format-note" aria-label="Reference notes">
       <h2 class="format-heading">What this checker checks</h2>
       <ul class="format-list">
-        <li><strong>CIN (21 characters):</strong> Listing (L/U), 5-digit industry code, 2-letter state or registrar code, 4-digit year (1850 to current year), 3-letter company type, and 6-digit registration number.</li>
-        <li><strong>LLPIN (AAA-1234):</strong> Three letters, a hyphen, and four digits. State, year, and listing status are not encoded in an LLPIN.</li>
-        <li><strong>Industry code on the CIN:</strong> Expand a row&rsquo;s details to view both NIC 2004 and NIC 2008 meanings for the first two digits. The CIN does not show which classification version was used. This may not match what the company does today.</li>
-        <li><strong>Format only:</strong> A number marked &ldquo;Looks right&rdquo; matches MCA numbering rules, but this page does not check whether the entity is registered or active.</li>
+        <li><strong>CIN (21 characters):</strong> Listing (L/U), 5-digit industry code, 2-letter state or registrar
+          code, 4-digit year (1850 to current year), 3-letter company type, and 6-digit registration number.</li>
+        <li><strong>LLPIN (AAA-1234):</strong> Three letters, a hyphen, and four digits. State, year, and listing status
+          are not encoded in an LLPIN.</li>
+        <li><strong>Industry code on the CIN:</strong> Expand a row&rsquo;s details to view both NIC 2004 and NIC 2008
+          meanings for the first two digits. The CIN does not show which classification version was used. This may not
+          match what the company does today.</li>
+        <li><strong>Format only:</strong> A number marked &ldquo;Looks right&rdquo; matches the expected format, but
+          this page does not check whether the entity is registered or active.</li>
       </ul>
     </section>
   </main>
@@ -139,4 +140,5 @@
   <script src="rules.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
