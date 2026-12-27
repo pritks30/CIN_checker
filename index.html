@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIN &amp; LLPIN Format Checker</title>
+  <meta name="description" content="Check Indian CIN and LLPIN formats locally in your browser. Nothing is uploaded or stored.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1 class="site-title">CIN and LLPIN Checker</h1>
+        <p class="site-subtitle">Checks format only. Does not verify whether a company or LLP exists on MCA.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="input-panel" aria-labelledby="input-label">
+      <div class="input-header">
+        <label id="input-label" for="numbers-input" class="input-label">
+          Paste CIN or LLPIN numbers (one per line, up to 5,000 non-blank lines)
+        </label>
+        <span id="line-counter" class="line-counter" aria-live="polite">0 / 5,000 lines</span>
+      </div>
+
+      <textarea
+        id="numbers-input"
+        class="numbers-input"
+        rows="7"
+        spellcheck="false"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="characters"
+        placeholder="Example:&#10;L17110MH1973PLC019786&#10;U72900PN2022PTC123456&#10;AAA-1234"
+      ></textarea>
+
+      <div class="input-actions">
+        <button id="check-btn" type="button" class="btn btn-primary">Check numbers</button>
+        <button id="example-btn" type="button" class="btn btn-secondary">Try an example</button>
+        <button id="clear-btn" type="button" class="btn btn-quiet" hidden>Clear</button>
+        <span class="shortcut-hint">Shortcut: Ctrl+Enter</span>
+      </div>
+
+      <div id="alert-box" class="alert-box" role="alert" hidden></div>
+    </section>
+
+    <section id="empty-state" class="empty-state" aria-live="polite">
+      <p class="empty-title">No numbers checked yet.</p>
+      <p class="empty-text">
+        Paste a list above, or load sample CIN, LLPIN, registrar code, and error cases to see how the checker works.
+      </p>
+      <button id="empty-example-btn" type="button" class="btn btn-secondary">Try an example</button>
+    </section>
+
+    <section id="results-section" class="results-section" hidden aria-label="Check results">
+      <div class="summary-bar" role="region" aria-label="Result counts">
+        <div class="summary-item">
+          <span class="summary-label">Total</span>
+          <strong id="count-total" class="summary-value">0</strong>
+        </div>
+        <div class="summary-item summary-wrong">
+          <span class="summary-label">Wrong</span>
+          <strong id="count-wrong" class="summary-value">0</strong>
+        </div>
+        <div class="summary-item summary-check">
+          <span class="summary-label">Check this</span>
+          <strong id="count-check" class="summary-value">0</strong>
+        </div>
+        <div class="summary-item summary-ok">
+          <span class="summary-label">Looks right</span>
+          <strong id="count-ok" class="summary-value">0</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Repeated</span>
+          <strong id="count-duplicates" class="summary-value">0</strong>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="sort-group" role="group" aria-label="Result order">
+          <span class="toolbar-label">Order:</span>
+          <button id="sort-problems-btn" type="button" class="toggle-btn is-active" aria-pressed="true">
+            Problems first
+          </button>
+          <button id="sort-pasted-btn" type="button" class="toggle-btn" aria-pressed="false">
+            Pasted order
+          </button>
+        </div>
+
+        <button id="csv-btn" type="button" class="btn btn-secondary">Download CSV</button>
+      </div>
+
+      <div class="legend" aria-label="Character highlight key">
+        <span class="legend-item"><span class="char-sample char-wrong">X</span> Wrong character</span>
+        <span class="legend-item"><span class="char-sample char-check">L</span> Check this character</span>
+        <span class="legend-item"><span class="char-sample char-space">&middot;</span> Space inside number</span>
+      </div>
+
+      <div class="results-wrap">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-line">Line</th>
+              <th scope="col" class="col-number">Number</th>
+              <th scope="col" class="col-status">Result</th>
+              <th scope="col" class="col-kind">Entity</th>
+              <th scope="col" class="col-listed">Listing</th>
+              <th scope="col" class="col-state">State</th>
+              <th scope="col" class="col-year">Year</th>
+              <th scope="col" class="col-type">Type</th>
+              <th scope="col" class="col-actions"><span class="sr-only">Details</span></th>
+            </tr>
+          </thead>
+        </table>
+      </div>
+    </section>
+
+    <section class="format-note" aria-label="Reference notes">
+      <h2 class="format-heading">What this checker checks</h2>
+      <ul class="format-list">
+        <li><strong>CIN (21 characters):</strong> Listing (L/U), 5-digit industry code, 2-letter state or registrar code, 4-digit year (1850 to current year), 3-letter company type, and 6-digit registration number.</li>
+        <li><strong>LLPIN (AAA-1234):</strong> Three letters, a hyphen, and four digits. State, year, and listing status are not encoded in an LLPIN.</li>
+        <li><strong>Industry code on the CIN:</strong> Expand a row&rsquo;s details to view both NIC 2004 and NIC 2008 meanings for the first two digits. The CIN does not show which classification version was used. This may not match what the company does today.</li>
+        <li><strong>Format only:</strong> A number marked &ldquo;Looks right&rdquo; matches MCA numbering rules, but this page does not check whether the entity is registered or active.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>NIC 2008 divisions verified against CSO / MoSPI official publication (September 2008).</span>
+      <span>No data leaves your browser.</span>
+    </div>
+  </footer>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
